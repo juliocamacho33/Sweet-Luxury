@@ -240,7 +240,7 @@
     <div class="modal-media">
       <div class="modal-stage">
         <img id="modal-img" src="" alt="" loading="lazy">
-        <video id="modal-video" muted loop playsinline controls preload="metadata" style="display:none;"></video>
+        <video id="modal-video" muted loop playsinline controls preload="none" style="display:none;"></video>
       </div>
       <div class="modal-thumbs" id="modal-thumbs"></div>
     </div>
@@ -353,6 +353,12 @@ const PIECES = [
   document.head.appendChild(script);
 })();
 
+/* Vista previa liviana (assets/catalogo/mini/*.jpg) para tarjetas y miniaturas;
+   la foto original en PNG se muestra intacta al abrir la pieza. */
+function mini(src){
+  return /assets\/catalogo\/[^/]+\.png$/.test(src) ? src.replace('assets/catalogo/', 'assets/catalogo/mini/').replace(/\.png$/, '.jpg') : src;
+}
+
 function formatCOP(n){
   return window.SLI18N ? window.SLI18N.formatPrice(n) : ("$" + n.toLocaleString("es-CO") + " COP");
 }
@@ -448,7 +454,7 @@ function updateCompareBar(){
   if(fw) fw.classList.add('lifted');
   thumbs.innerHTML = COMPARE.map(id => {
     const p = PIECES.find(x => x.id === id);
-    return `<img src="${p.img}" alt="${trPiece(p.nombre)}">`;
+    return `<img src="${mini(p.img)}" alt="${trPiece(p.nombre)}">`;
   }).join('');
   count.textContent = COMPARE.length + ' ' + (COMPARE.length === 1 ? t('label_piece_selected_singular') : t('label_piece_selected_plural'));
 }
@@ -466,7 +472,7 @@ function openCompareModal(){
       <h2>${pieces.length} ${t('compare_modal_title_suffix')}</h2>
     </div>
     <table class="compare-table">
-      <tr><th></th>${pieces.map(p => `<td><img src="${p.img}" alt="${trPiece(p.nombre)}"><div class="compare-name">${trPiece(p.nombre)}</div></td>`).join('')}</tr>
+      <tr><th></th>${pieces.map(p => `<td><img src="${mini(p.img)}" alt="${trPiece(p.nombre)}"><div class="compare-name">${trPiece(p.nombre)}</div></td>`).join('')}</tr>
       <tr><th>${t('filter_level_label')}</th>${pieces.map(p => `<td>${tr(p.nivel)}</td>`).join('')}</tr>
       <tr><th>${t('modal_label_ct')}</th>${pieces.map(p => `<td>${p.ct} ct</td>`).join('')}</tr>
       <tr><th>${t('modal_label_origin')}</th>${pieces.map(p => `<td>${tr(p.origen)}</td>`).join('')}</tr>
@@ -530,7 +536,7 @@ function render(){
       <div class="piece-media" data-reveal="shine">
         <span class="piece-level">${tr(p.nivel)}</span>
         <button type="button" class="piece-fav-btn${FAVORITES.includes(p.id) ? ' active' : ''}" data-fav="${p.id}" data-no-open aria-label="${t('fav_aria')}">${HEART_SVG}</button>
-        <img src="${p.img}" alt="${trPiece(p.nombre)}" loading="lazy">${p.video ? `<span class="piece-video-badge" aria-hidden="true">&#9654;</span>` : ''}
+        <img src="${mini(p.img)}" alt="${trPiece(p.nombre)}" loading="lazy" decoding="async">${p.video ? `<span class="piece-video-badge" aria-hidden="true">&#9654;</span>` : ''}
       </div>
       <div class="piece-body">
         <h3>${trPiece(p.nombre)}</h3>
@@ -580,12 +586,12 @@ function render(){
 
 function openModal(p){
   const modal = document.getElementById('piece-modal');
-  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-img').src = mini(p.img);
   document.getElementById('modal-img').alt = trPiece(p.nombre);
   const media = (p.imgs && p.imgs.length ? p.imgs : [p.img]).map(src => ({type:'img', src}));
-  if(p.video) media.unshift({type:'video', src:p.video});
+  if(p.video) media.push({type:'video', src:p.video});
   const thumbs = document.getElementById('modal-thumbs');
-  thumbs.innerHTML = media.length > 1 ? media.map((m, i) => `<button type="button" class="modal-thumb${m.type === 'video' ? ' is-video' : ''}" data-idx="${i}" aria-label="${trPiece(p.nombre)} ${i + 1}"><img src="${m.type === 'video' ? p.img : m.src}" alt="" loading="lazy">${m.type === 'video' ? '<span>&#9654;</span>' : ''}</button>`).join('') : '';
+  thumbs.innerHTML = media.length > 1 ? media.map((m, i) => `<button type="button" class="modal-thumb${m.type === 'video' ? ' is-video' : ''}" data-idx="${i}" aria-label="${trPiece(p.nombre)} ${i + 1}"><img src="${mini(m.type === 'video' ? p.img : m.src)}" alt="" loading="lazy">${m.type === 'video' ? '<span>&#9654;</span>' : ''}</button>`).join('') : '';
   thumbs.querySelectorAll('.modal-thumb').forEach(b => b.addEventListener('click', () => showModalMedia(media[+b.dataset.idx], p, +b.dataset.idx)));
   showModalMedia(media[0], p, 0);
   const medRow = document.getElementById('modal-medidas-row');
@@ -615,15 +621,19 @@ function showModalMedia(m, p, idx){
   const vid = document.getElementById('modal-video');
   if(m.type === 'video'){
     img.style.display = 'none';
-    vid.poster = p.img;
+    vid.poster = mini(p.img);
     if(vid.getAttribute('src') !== m.src) vid.src = m.src;
     vid.style.display = '';
     vid.play().catch(function(){});
   } else {
     vid.pause();
     vid.style.display = 'none';
-    img.src = m.src;
+    /* muestra la vista previa al instante y la cambia por la original apenas carga */
+    img.src = mini(m.src);
     img.style.display = '';
+    const full = new Image();
+    full.onload = function(){ if(img.getAttribute('src') === mini(m.src)) img.src = m.src; };
+    full.src = m.src;
   }
   document.querySelectorAll('#modal-thumbs .modal-thumb').forEach(b => b.classList.toggle('active', +b.dataset.idx === idx));
 }
