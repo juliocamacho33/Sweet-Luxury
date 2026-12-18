@@ -143,8 +143,8 @@
           <option value="" data-i18n="filter_price_none">Sin límite</option>
           <option value="800000" data-price-upto="800000">Hasta $800.000 COP</option>
           <option value="1500000" data-price-upto="1500000">Hasta $1.500.000 COP</option>
+          <option value="2000000" data-price-upto="2000000">Hasta $2.000.000 COP</option>
           <option value="3000000" data-price-upto="3000000">Hasta $3.000.000 COP</option>
-          <option value="12000000" data-price-upto="12000000">Hasta $12.000.000 COP</option>
         </select>
       </div>
       <div class="filter-group">
@@ -154,7 +154,6 @@
           <option value="1">1+ ct</option>
           <option value="2">2+ ct</option>
           <option value="4">4+ ct</option>
-          <option value="6">6+ ct</option>
         </select>
       </div>
       <div class="filter-group">
@@ -162,7 +161,6 @@
         <select id="f-origen">
           <option value="" data-i18n="filter_all_m">Todos</option>
           <option value="Colombia">Colombia</option>
-          <option value="Brasil" data-i18n-word="Brasil">Brasil</option>
         </select>
       </div>
       <div class="filter-group" id="f-mina-group" style="display:none;">
@@ -240,14 +238,18 @@
   <div class="modal-box">
     <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar" data-i18n-aria="modal_close_aria">&times;</button>
     <div class="modal-media">
-      <img id="modal-img" src="" alt="" loading="lazy">
-      <video id="modal-video" muted loop playsinline controls preload="metadata" style="display:none;"></video>
+      <div class="modal-stage">
+        <img id="modal-img" src="" alt="" loading="lazy">
+        <video id="modal-video" muted loop playsinline controls preload="metadata" style="display:none;"></video>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
     </div>
     <div class="modal-info">
       <span class="piece-level" id="modal-level"></span>
       <h3 id="modal-name"></h3>
       <dl>
         <div><dt data-i18n="modal_label_ct">Quilates</dt><dd id="modal-ct"></dd></div>
+        <div id="modal-medidas-row"><dt data-i18n="modal_label_size">Medidas</dt><dd id="modal-medidas"></dd></div>
         <div><dt data-i18n="modal_label_origin">Origen</dt><dd id="modal-origen"></dd></div>
         <div id="modal-mina-row"><dt data-i18n="modal_label_mine">Mina</dt><dd id="modal-mina"></dd></div>
         <div><dt data-i18n="modal_label_treatment">Tratamiento</dt><dd id="modal-tratamiento"></dd></div>
@@ -281,13 +283,44 @@
 /* Catálogo propio de Sweet Luxury (ya no se sincroniza con Treinta).
    Fotos y videos van en assets/catalogo/. Campos por pieza:
    id, nombre, ct, precio (COP), nivel (Esencial/Selecta/Exclusiva), origen,
-   mina ("no especificada" si no se sabe), tratamiento, img y, opcional, video.
+   mina ("no especificada" si no se sabe), tratamiento, medidas, img (foto principal),
+   imgs (todas las fotos, opcional) y video (opcional, MP4 H.264).
    Ejemplo:
    { id: "talla-esmeralda-250", nombre: "Talla esmeralda 2.50 ct", ct: 2.50, precio: 3500000,
      nivel: "Selecta", origen: "Colombia", mina: "Muzo", tratamiento: "aceite",
      img: "assets/catalogo/talla-esmeralda-250.jpg", video: "assets/catalogo/talla-esmeralda-250.mp4" } */
 
 const PIECES = [
+  { id: "cushion-255", nombre: "Cushion 2.55 ct", ct: 2.55, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "8.5 x 7.9 x 6.5 mm",
+    img: "assets/catalogo/cushion-255-1.png", imgs: ["assets/catalogo/cushion-255-1.png", "assets/catalogo/cushion-255-2.png"], video: "assets/catalogo/cushion-255.mp4" },
+  { id: "trapiche-282", nombre: "Trapiche 2.82 ct", ct: 2.82, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "10.2 x 7.8 x 5 mm",
+    img: "assets/catalogo/trapiche-282-1.png", imgs: ["assets/catalogo/trapiche-282-1.png", "assets/catalogo/trapiche-282-2.png"], video: "assets/catalogo/trapiche-282.mp4" },
+  { id: "ovalo-499", nombre: "Óvalo 4.99 ct", ct: 4.99, precio: 2700000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "15.6 x 10.7 x 4.8 mm",
+    img: "assets/catalogo/ovalo-499-1.png", imgs: ["assets/catalogo/ovalo-499-1.png", "assets/catalogo/ovalo-499-2.png"], video: "assets/catalogo/ovalo-499.mp4" },
+  { id: "redonda-141", nombre: "Redonda 1.41 ct", ct: 1.41, precio: 400000, nivel: "Esencial", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "7.1 x 5.8 mm",
+    img: "assets/catalogo/redonda-141-1.png", imgs: ["assets/catalogo/redonda-141-1.png", "assets/catalogo/redonda-141-2.png"], video: "assets/catalogo/redonda-141.mp4" },
+  { id: "redonda-080", nombre: "Redonda 0.80 ct", ct: 0.80, precio: 200000, nivel: "Esencial", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "6.2 x 4.1 mm",
+    img: "assets/catalogo/redonda-080-1.png", imgs: ["assets/catalogo/redonda-080-1.png", "assets/catalogo/redonda-080-2.png"], video: "assets/catalogo/redonda-080.mp4" },
+  { id: "cuadrada-144", nombre: "Cuadrada 1.44 ct", ct: 1.44, precio: 1600000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 6.8 x 4.3 mm",
+    img: "assets/catalogo/cuadrada-144-1.png", imgs: ["assets/catalogo/cuadrada-144-1.png", "assets/catalogo/cuadrada-144-2.png"], video: "assets/catalogo/cuadrada-144.mp4" },
+  { id: "cuadrada-188", nombre: "Cuadrada 1.88 ct", ct: 1.88, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 7.1 x 5.8 mm",
+    img: "assets/catalogo/cuadrada-188-1.png", imgs: ["assets/catalogo/cuadrada-188-1.png", "assets/catalogo/cuadrada-188-2.png"], video: "assets/catalogo/cuadrada-188.mp4" },
+  { id: "lagrima-100", nombre: "Lágrima 1.00 ct", ct: 1.00, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "9.6 x 6.6 x 2.7 mm",
+    img: "assets/catalogo/lagrima-100-1.png", imgs: ["assets/catalogo/lagrima-100-1.png", "assets/catalogo/lagrima-100-2.png"], video: "assets/catalogo/lagrima-100.mp4" },
+  { id: "lagrima-283", nombre: "Lágrima 2.83 ct", ct: 2.83, precio: 3000000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "14 x 7 x 6 mm",
+    img: "assets/catalogo/lagrima-283-1.png", imgs: ["assets/catalogo/lagrima-283-1.png", "assets/catalogo/lagrima-283-2.png"], video: "assets/catalogo/lagrima-283.mp4" },
+  { id: "canutillo-466", nombre: "Canutillo natural 4.66 ct", ct: 4.66, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "16.5 x 5.4 mm",
+    img: "assets/catalogo/canutillo-466-1.png", imgs: ["assets/catalogo/canutillo-466-1.png", "assets/catalogo/canutillo-466-2.png"], video: "assets/catalogo/canutillo-466.mp4" },
+  { id: "canutillo-210", nombre: "Canutillo natural 2.10 ct", ct: 2.10, precio: 1500000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "15.1 x 3.5 mm",
+    img: "assets/catalogo/canutillo-210-1.png", imgs: ["assets/catalogo/canutillo-210-1.png", "assets/catalogo/canutillo-210-2.png"], video: "assets/catalogo/canutillo-210.mp4" },
+  { id: "canutillo-391", nombre: "Canutillo natural 3.91 ct", ct: 3.91, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "18.3 x 4.5 mm",
+    img: "assets/catalogo/canutillo-391-1.png", imgs: ["assets/catalogo/canutillo-391-1.png", "assets/catalogo/canutillo-391-2.png"], video: "assets/catalogo/canutillo-391.mp4" },
+  { id: "macla-235", nombre: "Macla natural 2.35 ct", ct: 2.35, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.5 x 6.4 mm",
+    img: "assets/catalogo/macla-235-1.png", imgs: ["assets/catalogo/macla-235-1.png", "assets/catalogo/macla-235-2.png", "assets/catalogo/macla-235-3.png"], video: "assets/catalogo/macla-235.mp4" },
+  { id: "macla-260", nombre: "Macla natural 2.60 ct", ct: 2.60, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.6 x 6.8 mm",
+    img: "assets/catalogo/macla-260-3.png", imgs: ["assets/catalogo/macla-260-3.png", "assets/catalogo/macla-260-1.png", "assets/catalogo/macla-260-2.png"], video: "assets/catalogo/macla-260.mp4" },
+  { id: "corazon-499", nombre: "Corazón 4.99 ct", ct: 4.99, precio: 2600000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "13 x 11.3 x 6.3 mm",
+    img: "assets/catalogo/corazon-499-1.png", imgs: ["assets/catalogo/corazon-499-1.png", "assets/catalogo/corazon-499-2.png"], video: "assets/catalogo/corazon-499.mp4" }
 ];
 
 (function injectProductJsonLd(){
@@ -497,7 +530,7 @@ function render(){
       <div class="piece-media" data-reveal="shine">
         <span class="piece-level">${tr(p.nivel)}</span>
         <button type="button" class="piece-fav-btn${FAVORITES.includes(p.id) ? ' active' : ''}" data-fav="${p.id}" data-no-open aria-label="${t('fav_aria')}">${HEART_SVG}</button>
-        ${p.video ? `<video src="${p.video}" poster="${p.img}" muted autoplay loop playsinline preload="metadata" aria-label="${trPiece(p.nombre)}"></video>` : `<img src="${p.img}" alt="${trPiece(p.nombre)}" loading="lazy">`}
+        <img src="${p.img}" alt="${trPiece(p.nombre)}" loading="lazy">${p.video ? `<span class="piece-video-badge" aria-hidden="true">&#9654;</span>` : ''}
       </div>
       <div class="piece-body">
         <h3>${trPiece(p.nombre)}</h3>
@@ -549,19 +582,14 @@ function openModal(p){
   const modal = document.getElementById('piece-modal');
   document.getElementById('modal-img').src = p.img;
   document.getElementById('modal-img').alt = trPiece(p.nombre);
-  const modalVideo = document.getElementById('modal-video');
-  if(p.video){
-    modalVideo.src = p.video;
-    modalVideo.poster = p.img;
-    modalVideo.style.display = '';
-    document.getElementById('modal-img').style.display = 'none';
-    modalVideo.play().catch(function(){});
-  } else {
-    modalVideo.pause();
-    modalVideo.removeAttribute('src');
-    modalVideo.style.display = 'none';
-    document.getElementById('modal-img').style.display = '';
-  }
+  const media = (p.imgs && p.imgs.length ? p.imgs : [p.img]).map(src => ({type:'img', src}));
+  if(p.video) media.unshift({type:'video', src:p.video});
+  const thumbs = document.getElementById('modal-thumbs');
+  thumbs.innerHTML = media.length > 1 ? media.map((m, i) => `<button type="button" class="modal-thumb${m.type === 'video' ? ' is-video' : ''}" data-idx="${i}" aria-label="${trPiece(p.nombre)} ${i + 1}"><img src="${m.type === 'video' ? p.img : m.src}" alt="" loading="lazy">${m.type === 'video' ? '<span>&#9654;</span>' : ''}</button>`).join('') : '';
+  thumbs.querySelectorAll('.modal-thumb').forEach(b => b.addEventListener('click', () => showModalMedia(media[+b.dataset.idx], p, +b.dataset.idx)));
+  showModalMedia(media[0], p, 0);
+  const medRow = document.getElementById('modal-medidas-row');
+  if(p.medidas){ document.getElementById('modal-medidas').textContent = p.medidas; medRow.style.display = ''; } else { medRow.style.display = 'none'; }
   document.getElementById('modal-level').textContent = tr(p.nivel);
   document.getElementById('modal-name').textContent = trPiece(p.nombre);
   document.getElementById('modal-ct').textContent = p.ct + ' ct';
@@ -580,6 +608,24 @@ function openModal(p){
   document.getElementById('modal-whatsapp').href = `https://wa.me/573102169036?text=${msg}`;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function showModalMedia(m, p, idx){
+  const img = document.getElementById('modal-img');
+  const vid = document.getElementById('modal-video');
+  if(m.type === 'video'){
+    img.style.display = 'none';
+    vid.poster = p.img;
+    if(vid.getAttribute('src') !== m.src) vid.src = m.src;
+    vid.style.display = '';
+    vid.play().catch(function(){});
+  } else {
+    vid.pause();
+    vid.style.display = 'none';
+    img.src = m.src;
+    img.style.display = '';
+  }
+  document.querySelectorAll('#modal-thumbs .modal-thumb').forEach(b => b.classList.toggle('active', +b.dataset.idx === idx));
 }
 
 function closeModal(){

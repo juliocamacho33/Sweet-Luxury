@@ -149,6 +149,7 @@
 
     modal_close_aria: { es:"Cerrar", en:"Close", fr:"Fermer", pt:"Fechar" },
     modal_label_ct: { es:"Quilates", en:"Carats", fr:"Carats", pt:"Quilates" },
+    modal_label_size: { es:"Medidas", en:"Dimensions", fr:"Dimensions", pt:"Medidas" },
     modal_label_origin: { es:"Origen", en:"Origin", fr:"Origine", pt:"Origem" },
     modal_label_mine: { es:"Mina", en:"Mine", fr:"Mine", pt:"Mina" },
     modal_label_treatment: { es:"Tratamiento", en:"Treatment", fr:"Traitement", pt:"Tratamento" },
@@ -244,6 +245,15 @@
   /* ---------- Palabras sueltas (piezas, niveles, origen, tratamientos) ---------- */
   var WORD_MAP = {
     /* formas / descriptores de piezas */
+    /* frases de varias palabras (se traducen completas antes que palabra por palabra) */
+    "Canutillo natural": { en:"Natural crystal", fr:"Cristal naturel", pt:"Canutilho natural" },
+    "Macla natural":     { en:"Natural twin crystal", fr:"Macle naturelle", pt:"Macla natural" },
+    "Cushion":    { en:"Cushion", fr:"Coussin", pt:"Cushion" },
+    "Trapiche":   { en:"Trapiche", fr:"Trapiche", pt:"Trapiche" },
+    "Lágrima":    { en:"Teardrop", fr:"Larme", pt:"Lágrima" },
+    "Canutillo":  { en:"Crystal", fr:"Cristal", pt:"Canutilho" },
+    "Corazón":    { en:"Heart", fr:"Cœur", pt:"Coração" },
+    "natural":    { en:"natural", fr:"naturelle", pt:"natural" },
     "Cuadrada":   { en:"Square",  fr:"Carrée",  pt:"Quadrada" },
     "Cabujón":    { en:"Cabochon", fr:"Cabochon", pt:"Cabuchão" },
     "Ganga":      { en:"Rough",   fr:"Brut",    pt:"Bruta" },
@@ -266,11 +276,18 @@
     "aceite":            { es:"ACEITE",           en:"OIL",             fr:"HUILE",              pt:"ÓLEO" },
     "perma":             { es:"PERMA",             en:"PERMA",           fr:"PERMA",              pt:"PERMA" },
     "aceite y perma":    { es:"ACEITE Y PERMA",    en:"OIL AND PERMA",   fr:"HUILE ET PERMA",     pt:"ÓLEO E PERMA" },
+    "resina endurecida": { es:"RESINA ENDURECIDA", en:"HARDENED RESIN",  fr:"RÉSINE DURCIE",      pt:"RESINA ENDURECIDA" },
     "sin tratamiento":   { es:"Sin tratamiento",   en:"No treatment",    fr:"Sans traitement",    pt:"Sem tratamento" },
     "no especificado":   { es:"No especificado",   en:"Not specified",   fr:"Non spécifié",      pt:"Não especificado" }
   };
 
   var TREATMENT_INFO = {
+    "resina endurecida": {
+      es:"Tratamiento con resina endurecida, que rellena las fisuras naturales de la esmeralda para mejorar su claridad y es más estable que el aceite.",
+      en:"Hardened resin treatment, which fills the emerald's natural fissures to improve its clarity and is more stable than oil.",
+      fr:"Traitement à la résine durcie, qui comble les fissures naturelles de l'émeraude pour améliorer sa clarté et est plus stable que l'huile.",
+      pt:"Tratamento com resina endurecida, que preenche as fissuras naturais da esmeralda para melhorar sua claridade e é mais estável que o óleo."
+    },
     "sin tratamiento": {
       es:"Esmeralda sin ningún tipo de tratamiento. Su color y cristal son naturales.",
       en:"Emerald with no treatment of any kind. Its color and crystal are entirely natural.",
@@ -355,10 +372,15 @@
   function translatePieceName(nombre, lang){
     lang = lang || getLang();
     if(!nombre || lang === 'es') return nombre;
-    return nombre.split(' ').map(function(tok){
-      var w = WORD_MAP[tok];
-      return (w && w[lang]) ? w[lang] : tok;
-    }).join(' ');
+    var toks = nombre.split(' '), out = [];
+    for(var i = 0; i < toks.length; i++){
+      /* primero frases de dos palabras (p. ej. "Canutillo natural"), luego palabra por palabra */
+      var pair = WORD_MAP[toks[i] + ' ' + toks[i + 1]];
+      if(pair && pair[lang]){ out.push(pair[lang]); i++; continue; }
+      var w = WORD_MAP[toks[i]];
+      out.push((w && w[lang]) ? w[lang] : toks[i]);
+    }
+    return out.join(' ');
   }
 
   function translateTreatmentLabel(key, lang){
