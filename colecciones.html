@@ -239,8 +239,9 @@
     <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar" data-i18n-aria="modal_close_aria">&times;</button>
     <div class="modal-media">
       <div class="modal-stage">
-        <img id="modal-img" src="" alt="" loading="lazy">
-        <video id="modal-video" muted loop playsinline controls preload="none" style="display:none;"></video>
+        <div class="modal-track" id="modal-track"></div>
+        <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Anterior" data-i18n-aria="showcase_prev_aria">&#8249;</button>
+        <button type="button" class="modal-nav next" id="modal-next" aria-label="Siguiente" data-i18n-aria="showcase_next_aria">&#8250;</button>
       </div>
       <div class="modal-thumbs" id="modal-thumbs"></div>
     </div>
@@ -586,14 +587,9 @@ function render(){
 
 function openModal(p){
   const modal = document.getElementById('piece-modal');
-  document.getElementById('modal-img').src = mini(p.img);
-  document.getElementById('modal-img').alt = trPiece(p.nombre);
   const media = (p.imgs && p.imgs.length ? p.imgs : [p.img]).map(src => ({type:'img', src}));
   if(p.video) media.push({type:'video', src:p.video});
-  const thumbs = document.getElementById('modal-thumbs');
-  thumbs.innerHTML = media.length > 1 ? media.map((m, i) => `<button type="button" class="modal-thumb${m.type === 'video' ? ' is-video' : ''}" data-idx="${i}" aria-label="${trPiece(p.nombre)} ${i + 1}"><img src="${mini(m.type === 'video' ? p.img : m.src)}" alt="" loading="lazy">${m.type === 'video' ? '<span>&#9654;</span>' : ''}</button>`).join('') : '';
-  thumbs.querySelectorAll('.modal-thumb').forEach(b => b.addEventListener('click', () => showModalMedia(media[+b.dataset.idx], p, +b.dataset.idx)));
-  showModalMedia(media[0], p, 0);
+  buildGallery(p, media);
   const medRow = document.getElementById('modal-medidas-row');
   if(p.medidas){ document.getElementById('modal-medidas').textContent = p.medidas; medRow.style.display = ''; } else { medRow.style.display = 'none'; }
   document.getElementById('modal-level').textContent = tr(p.nivel);
@@ -616,30 +612,67 @@ function openModal(p){
   document.body.style.overflow = 'hidden';
 }
 
-function showModalMedia(m, p, idx){
-  const img = document.getElementById('modal-img');
-  const vid = document.getElementById('modal-video');
-  if(m.type === 'video'){
-    img.style.display = 'none';
-    vid.poster = mini(p.img);
-    if(vid.getAttribute('src') !== m.src) vid.src = m.src;
-    vid.style.display = '';
-    vid.play().catch(function(){});
-  } else {
-    vid.pause();
-    vid.style.display = 'none';
-    /* muestra la vista previa al instante y la cambia por la original apenas carga */
-    img.src = mini(m.src);
-    img.style.display = '';
-    const full = new Image();
-    full.onload = function(){ if(img.getAttribute('src') === mini(m.src)) img.src = m.src; };
-    full.src = m.src;
-  }
-  document.querySelectorAll('#modal-thumbs .modal-thumb').forEach(b => b.classList.toggle('active', +b.dataset.idx === idx));
+/* Galería del detalle: fotos primero y video al final, en un carrusel que se
+   desliza con el dedo (scroll-snap) o con las flechas / miniaturas. */
+let galleryIdx = 0;
+function buildGallery(p, media){
+  const track = document.getElementById('modal-track');
+  const name = trPiece(p.nombre);
+  track.innerHTML = media.map((m, i) => m.type === 'video'
+    ? `<div class="modal-slide" data-idx="${i}"><video muted loop playsinline controls preload="none" poster="${mini(p.img)}" data-src="${m.src}" aria-label="${name}"></video></div>`
+    : `<div class="modal-slide" data-idx="${i}"><img src="${mini(m.src)}" data-full="${m.src}" alt="${name} ${i + 1}" draggable="false"></div>`).join('');
+  track.scrollLeft = 0;
+  const thumbs = document.getElementById('modal-thumbs');
+  thumbs.innerHTML = media.length > 1 ? media.map((m, i) => `<button type="button" class="modal-thumb${m.type === 'video' ? ' is-video' : ''}" data-idx="${i}" aria-label="${name} ${i + 1}"><img src="${mini(m.type === 'video' ? p.img : m.src)}" alt="" loading="lazy">${m.type === 'video' ? '<span>&#9654;</span>' : ''}</button>`).join('') : '';
+  thumbs.querySelectorAll('.modal-thumb').forEach(b => b.addEventListener('click', () => goToSlide(+b.dataset.idx)));
+  document.getElementById('modal-prev').style.display = media.length > 1 ? '' : 'none';
+  document.getElementById('modal-next').style.display = media.length > 1 ? '' : 'none';
+  /* carga la foto original de cada diapositiva (la vista previa se ve mientras tanto) */
+  track.querySelectorAll('img[data-full]').forEach(img => { const full = new Image(); full.onload = () => { img.src = img.dataset.full; }; full.src = img.dataset.full; });
+  galleryIdx = -1;
+  setActiveSlide(0);
 }
 
+function slideCount(){ return document.querySelectorAll('#modal-track .modal-slide').length; }
+
+function goToSlide(i){
+  const track = document.getElementById('modal-track');
+  i = Math.max(0, Math.min(slideCount() - 1, i));
+  track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  setActiveSlide(i);
+}
+
+function setActiveSlide(i){
+  if(i === galleryIdx) return;
+  galleryIdx = i;
+  document.querySelectorAll('#modal-track video').forEach(v => {
+    const slide = v.closest('.modal-slide');
+    if(+slide.dataset.idx === i){ if(!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function(){}); }
+    else v.pause();
+  });
+  document.querySelectorAll('#modal-thumbs .modal-thumb').forEach(b => b.classList.toggle('active', +b.dataset.idx === i));
+  document.getElementById('modal-prev').disabled = i === 0;
+  document.getElementById('modal-next').disabled = i === slideCount() - 1;
+}
+
+(function initGallerySwipe(){
+  const track = document.getElementById('modal-track');
+  let timer = null;
+  track.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => setActiveSlide(Math.round(track.scrollLeft / track.clientWidth)), 80);
+  }, { passive: true });
+  document.getElementById('modal-prev').addEventListener('click', () => goToSlide(galleryIdx - 1));
+  document.getElementById('modal-next').addEventListener('click', () => goToSlide(galleryIdx + 1));
+  document.addEventListener('keydown', e => {
+    if(!document.getElementById('piece-modal').classList.contains('open')) return;
+    if(e.key === 'ArrowRight') goToSlide(galleryIdx + 1);
+    if(e.key === 'ArrowLeft') goToSlide(galleryIdx - 1);
+  });
+})();
+
 function closeModal(){
-  document.getElementById('modal-video').pause();
+  document.querySelectorAll('#modal-track video').forEach(v => v.pause());
   document.getElementById('piece-modal').classList.remove('open');
   document.body.style.overflow = '';
 }
