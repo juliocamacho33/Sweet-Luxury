@@ -619,7 +619,7 @@ function buildGallery(p, media){
   const track = document.getElementById('modal-track');
   const name = trPiece(p.nombre);
   track.innerHTML = media.map((m, i) => m.type === 'video'
-    ? `<div class="modal-slide" data-idx="${i}"><video muted loop playsinline controls preload="none" poster="${mini(p.img)}" data-src="${m.src}" aria-label="${name}"></video></div>`
+    ? `<div class="modal-slide" data-idx="${i}"><video muted loop playsinline webkit-playsinline controls preload="none" poster="${mini(p.img)}" data-src="${m.src}" aria-label="${name}"></video></div>`
     : `<div class="modal-slide" data-idx="${i}"><img src="${mini(m.src)}" data-full="${m.src}" alt="${name} ${i + 1}" draggable="false"></div>`).join('');
   track.scrollLeft = 0;
   const thumbs = document.getElementById('modal-thumbs');
@@ -628,6 +628,7 @@ function buildGallery(p, media){
   document.getElementById('modal-prev').style.display = media.length > 1 ? '' : 'none';
   document.getElementById('modal-next').style.display = media.length > 1 ? '' : 'none';
   /* carga la foto original de cada diapositiva (la vista previa se ve mientras tanto) */
+  track.querySelectorAll('video').forEach(v => v.addEventListener('pause', () => { if(+v.closest('.modal-slide').dataset.idx === galleryIdx && document.getElementById('piece-modal').classList.contains('open') && !v.ended) v.dataset.userPaused = '1'; }));
   track.querySelectorAll('img[data-full]').forEach(img => { const full = new Image(); full.onload = () => { img.src = img.dataset.full; }; full.src = img.dataset.full; });
   galleryIdx = -1;
   setActiveSlide(0);
@@ -638,8 +639,26 @@ function slideCount(){ return document.querySelectorAll('#modal-track .modal-sli
 function goToSlide(i){
   const track = document.getElementById('modal-track');
   i = Math.max(0, Math.min(slideCount() - 1, i));
+  const gv = videoAt(i); if(gv){ delete gv.dataset.userPaused; startVideo(gv); }
   track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
   setActiveSlide(i);
+}
+
+/* Arranca el video en bucle y en silencio. En iPhone (sobre todo en modo de bajo
+   consumo) Safari solo deja arrancarlo si la orden sale de un toque del usuario,
+   por eso también se llama desde touchend / click (ver initGallerySwipe). */
+function startVideo(v){
+  if(!v) return;
+  v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+  if(!v.getAttribute('src')) v.src = v.dataset.src;
+  if(v.dataset.userPaused === '1') return;
+  const p = v.play();
+  if(p && p.catch) p.catch(function(){});
+}
+
+function videoAt(i){
+  const slide = document.querySelector('#modal-track .modal-slide[data-idx="' + i + '"]');
+  return slide ? slide.querySelector('video') : null;
 }
 
 function setActiveSlide(i){
@@ -647,7 +666,7 @@ function setActiveSlide(i){
   galleryIdx = i;
   document.querySelectorAll('#modal-track video').forEach(v => {
     const slide = v.closest('.modal-slide');
-    if(+slide.dataset.idx === i){ if(!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function(){}); }
+    if(+slide.dataset.idx === i){ delete v.dataset.userPaused; startVideo(v); }
     else v.pause();
   });
   document.querySelectorAll('#modal-thumbs .modal-thumb').forEach(b => b.classList.toggle('active', +b.dataset.idx === i));
@@ -661,6 +680,15 @@ function setActiveSlide(i){
   track.addEventListener('scroll', () => {
     clearTimeout(timer);
     timer = setTimeout(() => setActiveSlide(Math.round(track.scrollLeft / track.clientWidth)), 80);
+  }, { passive: true });
+  let touchX = null;
+  track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if(touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    const target = galleryIdx + (dx < -30 ? 1 : dx > 30 ? -1 : 0);
+    const v = videoAt(target);
+    if(v && target !== galleryIdx){ delete v.dataset.userPaused; startVideo(v); }
   }, { passive: true });
   document.getElementById('modal-prev').addEventListener('click', () => goToSlide(galleryIdx - 1));
   document.getElementById('modal-next').addEventListener('click', () => goToSlide(galleryIdx + 1));
