@@ -932,6 +932,10 @@ html[data-theme="dark"] .site-header.is-scrolled{box-shadow:0 6px 24px rgba(0,0,
 .showcase-grid [data-reveal], #grid [data-reveal]{transition-delay:var(--reveal-delay,0ms);}
 @media (max-width:900px){
   #grid .piece-card, .showcase-grid .piece-card{--reveal-delay:0ms!important;}
-  #grid [data-reveal], .showcase-grid [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
+  /* efecto corto: aparece rápido y sin esperas */
+  #grid [data-reveal], .showcase-grid [data-reveal]{transform:translateY(12px);transition-duration:.35s!important;transition-delay:0ms!important;}
+  #grid [data-reveal="shine"], .showcase-grid [data-reveal="shine"]{transform:scale(1.03);}
+  #grid [data-reveal].is-visible, .showcase-grid [data-reveal].is-visible{transform:none;}
+  #grid [data-reveal="shine"].is-visible::after{animation-duration:.7s;animation-delay:0ms;}
 }
 
