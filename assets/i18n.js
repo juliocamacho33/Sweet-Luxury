@@ -322,16 +322,16 @@
 
   var PAGE_META = {
     index: {
-      es:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas elegidas una a una, con fotos, video, quilates y medidas de cada piedra. Origen verificado y joyería a la medida." },
-      en:{ title:"Sweet Luxury | Colombian Emeralds", desc:"Colombian emeralds chosen one by one, with photos, video, carats and measurements for every stone. Verified origin and custom-made jewelry." },
-      fr:{ title:"Sweet Luxury | Émeraudes colombiennes", desc:"Émeraudes colombiennes choisies une à une, avec photos, vidéo, carats et dimensions de chaque pierre. Origine vérifiée et bijouterie sur mesure." },
-      pt:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas escolhidas uma a uma, com fotos, vídeo, quilates e medidas de cada pedra. Origem verificada e joalheria sob medida." }
+      es:{ title:"Esmeraldas colombianas en Bogotá | Sweet Luxury", desc:"Esmeraldas colombianas elegidas una a una, con fotos, video, quilates y medidas de cada piedra. Origen verificado y joyería a la medida." },
+      en:{ title:"Colombian Emeralds in Bogotá | Sweet Luxury", desc:"Colombian emeralds chosen one by one, with photos, video, carats and measurements for every stone. Verified origin and custom-made jewelry." },
+      fr:{ title:"Émeraudes colombiennes à Bogotá | Sweet Luxury", desc:"Émeraudes colombiennes choisies une à une, avec photos, vidéo, carats et dimensions de chaque pierre. Origine vérifiée et bijouterie sur mesure." },
+      pt:{ title:"Esmeraldas colombianas em Bogotá | Sweet Luxury", desc:"Esmeraldas colombianas escolhidas uma a uma, com fotos, vídeo, quilates e medidas de cada pedra. Origem verificada e joalheria sob medida." }
     },
     colecciones: {
-      es:{ title:"Colecciones | Sweet Luxury", desc:"Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen." },
-      en:{ title:"Collections | Sweet Luxury", desc:"Colombian emeralds with photos, video, carats, measurements and price for every stone. Filter by price, carats and origin." },
-      fr:{ title:"Collections | Sweet Luxury", desc:"Émeraudes colombiennes avec photos, vidéo, carats, dimensions et prix de chaque pierre. Filtrez par prix, carats et origine." },
-      pt:{ title:"Coleções | Sweet Luxury", desc:"Esmeraldas colombianas com fotos, vídeo, quilates, medidas e preço de cada pedra. Filtre por preço, quilates e origem." }
+      es:{ title:"Esmeraldas colombianas a la venta con precios | Sweet Luxury", desc:"Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen." },
+      en:{ title:"Colombian Emeralds for Sale with Prices | Sweet Luxury", desc:"Colombian emeralds with photos, video, carats, measurements and price for every stone. Filter by price, carats and origin." },
+      fr:{ title:"Émeraudes colombiennes à vendre avec prix | Sweet Luxury", desc:"Émeraudes colombiennes avec photos, vidéo, carats, dimensions et prix de chaque pierre. Filtrez par prix, carats et origine." },
+      pt:{ title:"Esmeraldas colombianas à venda com preços | Sweet Luxury", desc:"Esmeraldas colombianas com fotos, vídeo, quilates, medidas e preço de cada pedra. Filtre por preço, quilates e origem." }
     },
     nosotros: {
       es:{ title:"Nosotros | Sweet Luxury", desc:"La historia de Sweet Luxury: 3 años seleccionando esmeraldas colombianas con transparencia y asesoría cercana." },

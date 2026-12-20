@@ -1,22 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://sweetluxury.co/index.html</loc>
+    <loc>https://sweetluxury.co/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sweetluxury.co/colecciones.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cushion-255-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cushion-255-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/trapiche-282-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/trapiche-282-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/ovalo-499-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/ovalo-499-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/redonda-141-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/redonda-141-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/redonda-080-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/redonda-080-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cuadrada-144-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cuadrada-144-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cuadrada-188-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/cuadrada-188-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/lagrima-100-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/lagrima-100-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/lagrima-283-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/lagrima-283-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-466-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-466-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-210-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-210-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-391-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/canutillo-391-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-235-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-235-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-235-3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-260-3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-260-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/macla-260-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/corazon-499-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sweetluxury.co/assets/catalogo/corazon-499-2.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sweetluxury.co/nosotros.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sweetluxury.co/contacto.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
