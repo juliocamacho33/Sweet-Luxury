@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colecciones | Sweet Luxury</title>
-<meta name="description" content="Colecciones Esencial, Selecta y Exclusiva de esmeraldas colombianas. Filtra por nivel, precio, quilates y origen.">
+<meta name="description" content="Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen.">
 <link rel="canonical" href="https://sweetluxury.co/colecciones.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sweet Luxury">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Colecciones | Sweet Luxury">
-<meta property="og:description" content="Colecciones Esencial, Selecta y Exclusiva de esmeraldas colombianas. Filtra por nivel, precio, quilates y origen.">
+<meta property="og:description" content="Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen.">
 <meta property="og:url" content="https://sweetluxury.co/colecciones.html">
 <meta property="og:image" content="https://sweetluxury.co/assets/img/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Colecciones | Sweet Luxury">
-<meta name="twitter:description" content="Colecciones Esencial, Selecta y Exclusiva de esmeraldas colombianas. Filtra por nivel, precio, quilates y origen.">
+<meta name="twitter:description" content="Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen.">
 <meta name="twitter:image" content="https://sweetluxury.co/assets/img/logo.png">
 <script>
 (function(){
@@ -27,7 +27,7 @@
 })();
 </script>
 <link rel="icon" href="assets/img/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=20261218c">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,26 +101,8 @@
 <section class="page-header">
   <div class="container">
     <span class="eyebrow" data-i18n="nav_collections">Colecciones</span>
-    <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);" data-i18n="coll_h1">Esencial, Selecta y Exclusiva</h1>
-    <p data-i18n="coll_desc">Cada piedra indica quilates, medidas, origen y tratamiento. Filtra por nivel, precio o quilates para encontrar la esmeralda correcta.</p>
-
-    <div class="levels-strip">
-      <div class="level-card" data-reveal="up">
-        <h3 data-i18n-word="Esencial">Esencial</h3>
-        <p data-i18n="lvl1_p">Piedras de entrada, ideales para primera compra o piezas sencillas.</p>
-        <span class="range" data-price-from="400000">Desde $400.000 COP</span>
-      </div>
-      <div class="level-card" data-reveal="up">
-        <h3 data-i18n-word="Selecta">Selecta</h3>
-        <p data-i18n="lvl2_p">Mayor tamaño y calidad de cristal, para joyería de uso frecuente.</p>
-        <span class="range" data-price-range="1000000|4000000">$1.000.000 – $4.000.000 COP</span>
-      </div>
-      <div class="level-card" data-reveal="up">
-        <h3 data-i18n-word="Exclusiva">Exclusiva</h3>
-        <p data-i18n="lvl3_p">Piezas de alta gama, tamaño y pureza excepcionales.</p>
-        <span class="range" data-price-from="10000000">Desde $10.000.000 COP</span>
-      </div>
-    </div>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);" data-i18n="coll_h1">Nuestras esmeraldas</h1>
+    <p data-i18n="coll_desc">Cada piedra indica quilates, medidas, origen y tratamiento. Filtra por precio o quilates para encontrar la esmeralda correcta.</p>
   </div>
 </section>
 
@@ -128,15 +110,6 @@
   <div class="container">
 
     <div class="filters-bar">
-      <div class="filter-group">
-        <label for="f-nivel" data-i18n="filter_level_label">Nivel</label>
-        <select id="f-nivel">
-          <option value="" data-i18n="filter_all_m">Todos</option>
-          <option value="Esencial" data-i18n-word="Esencial">Esencial</option>
-          <option value="Selecta" data-i18n-word="Selecta">Selecta</option>
-          <option value="Exclusiva" data-i18n-word="Exclusiva">Exclusiva</option>
-        </select>
-      </div>
       <div class="filter-group">
         <label for="f-precio" data-i18n="filter_price_label">Precio máximo</label>
         <select id="f-precio">
@@ -246,7 +219,6 @@
       <div class="modal-thumbs" id="modal-thumbs"></div>
     </div>
     <div class="modal-info">
-      <span class="piece-level" id="modal-level"></span>
       <h3 id="modal-name"></h3>
       <dl>
         <div><dt data-i18n="modal_label_ct">Quilates</dt><dd id="modal-ct"></dd></div>
@@ -283,44 +255,44 @@
 <script>
 /* Catálogo propio de Sweet Luxury (ya no se sincroniza con Treinta).
    Fotos y videos van en assets/catalogo/. Campos por pieza:
-   id, nombre, ct, precio (COP), nivel (Esencial/Selecta/Exclusiva), origen,
+   id, nombre, ct, precio (COP), origen,
    mina ("no especificada" si no se sabe), tratamiento, medidas, img (foto principal),
    imgs (todas las fotos, opcional) y video (opcional, MP4 H.264).
    Ejemplo:
    { id: "talla-esmeralda-250", nombre: "Talla esmeralda 2.50 ct", ct: 2.50, precio: 3500000,
-     nivel: "Selecta", origen: "Colombia", mina: "Muzo", tratamiento: "aceite",
+     origen: "Colombia", mina: "Muzo", tratamiento: "aceite",
      img: "assets/catalogo/talla-esmeralda-250.jpg", video: "assets/catalogo/talla-esmeralda-250.mp4" } */
 
 const PIECES = [
-  { id: "cushion-255", nombre: "Cushion 2.55 ct", ct: 2.55, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "8.5 x 7.9 x 6.5 mm",
+  { id: "cushion-255", nombre: "Cushion 2.55 ct", ct: 2.55, precio: 1800000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "8.5 x 7.9 x 6.5 mm",
     img: "assets/catalogo/cushion-255-1.png", imgs: ["assets/catalogo/cushion-255-1.png", "assets/catalogo/cushion-255-2.png"], video: "assets/catalogo/cushion-255.mp4" },
-  { id: "trapiche-282", nombre: "Trapiche 2.82 ct", ct: 2.82, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "10.2 x 7.8 x 5 mm",
+  { id: "trapiche-282", nombre: "Trapiche 2.82 ct", ct: 2.82, precio: 2000000, origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "10.2 x 7.8 x 5 mm",
     img: "assets/catalogo/trapiche-282-1.png", imgs: ["assets/catalogo/trapiche-282-1.png", "assets/catalogo/trapiche-282-2.png"], video: "assets/catalogo/trapiche-282.mp4" },
-  { id: "ovalo-499", nombre: "Óvalo 4.99 ct", ct: 4.99, precio: 2700000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "15.6 x 10.7 x 4.8 mm",
+  { id: "ovalo-499", nombre: "Óvalo 4.99 ct", ct: 4.99, precio: 2700000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "15.6 x 10.7 x 4.8 mm",
     img: "assets/catalogo/ovalo-499-1.png", imgs: ["assets/catalogo/ovalo-499-1.png", "assets/catalogo/ovalo-499-2.png"], video: "assets/catalogo/ovalo-499.mp4" },
-  { id: "redonda-141", nombre: "Redonda 1.41 ct", ct: 1.41, precio: 400000, nivel: "Esencial", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "7.1 x 5.8 mm",
+  { id: "redonda-141", nombre: "Redonda 1.41 ct", ct: 1.41, precio: 400000, origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "7.1 x 5.8 mm",
     img: "assets/catalogo/redonda-141-1.png", imgs: ["assets/catalogo/redonda-141-1.png", "assets/catalogo/redonda-141-2.png"], video: "assets/catalogo/redonda-141.mp4" },
-  { id: "redonda-080", nombre: "Redonda 0.80 ct", ct: 0.80, precio: 200000, nivel: "Esencial", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "6.2 x 4.1 mm",
+  { id: "redonda-080", nombre: "Redonda 0.80 ct", ct: 0.80, precio: 200000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "6.2 x 4.1 mm",
     img: "assets/catalogo/redonda-080-1.png", imgs: ["assets/catalogo/redonda-080-1.png", "assets/catalogo/redonda-080-2.png"], video: "assets/catalogo/redonda-080.mp4" },
-  { id: "cuadrada-144", nombre: "Cuadrada 1.44 ct", ct: 1.44, precio: 1600000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 6.8 x 4.3 mm",
+  { id: "cuadrada-144", nombre: "Cuadrada 1.44 ct", ct: 1.44, precio: 1600000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 6.8 x 4.3 mm",
     img: "assets/catalogo/cuadrada-144-1.png", imgs: ["assets/catalogo/cuadrada-144-1.png", "assets/catalogo/cuadrada-144-2.png"], video: "assets/catalogo/cuadrada-144.mp4" },
-  { id: "cuadrada-188", nombre: "Cuadrada 1.88 ct", ct: 1.88, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 7.1 x 5.8 mm",
+  { id: "cuadrada-188", nombre: "Cuadrada 1.88 ct", ct: 1.88, precio: 2000000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "7.4 x 7.1 x 5.8 mm",
     img: "assets/catalogo/cuadrada-188-1.png", imgs: ["assets/catalogo/cuadrada-188-1.png", "assets/catalogo/cuadrada-188-2.png"], video: "assets/catalogo/cuadrada-188.mp4" },
-  { id: "lagrima-100", nombre: "Lágrima 1.00 ct", ct: 1.00, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "9.6 x 6.6 x 2.7 mm",
+  { id: "lagrima-100", nombre: "Lágrima 1.00 ct", ct: 1.00, precio: 2000000, origen: "Colombia", mina: "no especificada", tratamiento: "aceite", medidas: "9.6 x 6.6 x 2.7 mm",
     img: "assets/catalogo/lagrima-100-1.png", imgs: ["assets/catalogo/lagrima-100-1.png", "assets/catalogo/lagrima-100-2.png"], video: "assets/catalogo/lagrima-100.mp4" },
-  { id: "lagrima-283", nombre: "Lágrima 2.83 ct", ct: 2.83, precio: 3000000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "14 x 7 x 6 mm",
+  { id: "lagrima-283", nombre: "Lágrima 2.83 ct", ct: 2.83, precio: 3000000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "14 x 7 x 6 mm",
     img: "assets/catalogo/lagrima-283-1.png", imgs: ["assets/catalogo/lagrima-283-1.png", "assets/catalogo/lagrima-283-2.png"], video: "assets/catalogo/lagrima-283.mp4" },
-  { id: "canutillo-466", nombre: "Canutillo natural 4.66 ct", ct: 4.66, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "16.5 x 5.4 mm",
+  { id: "canutillo-466", nombre: "Canutillo natural 4.66 ct", ct: 4.66, precio: 2000000, origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "16.5 x 5.4 mm",
     img: "assets/catalogo/canutillo-466-1.png", imgs: ["assets/catalogo/canutillo-466-1.png", "assets/catalogo/canutillo-466-2.png"], video: "assets/catalogo/canutillo-466.mp4" },
-  { id: "canutillo-210", nombre: "Canutillo natural 2.10 ct", ct: 2.10, precio: 1500000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "15.1 x 3.5 mm",
+  { id: "canutillo-210", nombre: "Canutillo natural 2.10 ct", ct: 2.10, precio: 1500000, origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "15.1 x 3.5 mm",
     img: "assets/catalogo/canutillo-210-1.png", imgs: ["assets/catalogo/canutillo-210-1.png", "assets/catalogo/canutillo-210-2.png"], video: "assets/catalogo/canutillo-210.mp4" },
-  { id: "canutillo-391", nombre: "Canutillo natural 3.91 ct", ct: 3.91, precio: 2000000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "18.3 x 4.5 mm",
+  { id: "canutillo-391", nombre: "Canutillo natural 3.91 ct", ct: 3.91, precio: 2000000, origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "18.3 x 4.5 mm",
     img: "assets/catalogo/canutillo-391-1.png", imgs: ["assets/catalogo/canutillo-391-1.png", "assets/catalogo/canutillo-391-2.png"], video: "assets/catalogo/canutillo-391.mp4" },
-  { id: "macla-235", nombre: "Macla natural 2.35 ct", ct: 2.35, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.5 x 6.4 mm",
+  { id: "macla-235", nombre: "Macla natural 2.35 ct", ct: 2.35, precio: 1800000, origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.5 x 6.4 mm",
     img: "assets/catalogo/macla-235-1.png", imgs: ["assets/catalogo/macla-235-1.png", "assets/catalogo/macla-235-2.png", "assets/catalogo/macla-235-3.png"], video: "assets/catalogo/macla-235.mp4" },
-  { id: "macla-260", nombre: "Macla natural 2.60 ct", ct: 2.60, precio: 1800000, nivel: "Selecta", origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.6 x 6.8 mm",
+  { id: "macla-260", nombre: "Macla natural 2.60 ct", ct: 2.60, precio: 1800000, origen: "Colombia", mina: "no especificada", tratamiento: "sin tratamiento", medidas: "8.6 x 6.8 mm",
     img: "assets/catalogo/macla-260-3.png", imgs: ["assets/catalogo/macla-260-3.png", "assets/catalogo/macla-260-1.png", "assets/catalogo/macla-260-2.png"], video: "assets/catalogo/macla-260.mp4" },
-  { id: "corazon-499", nombre: "Corazón 4.99 ct", ct: 4.99, precio: 2600000, nivel: "Exclusiva", origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "13 x 11.3 x 6.3 mm",
+  { id: "corazon-499", nombre: "Corazón 4.99 ct", ct: 4.99, precio: 2600000, origen: "Colombia", mina: "no especificada", tratamiento: "resina endurecida", medidas: "13 x 11.3 x 6.3 mm",
     img: "assets/catalogo/corazon-499-1.png", imgs: ["assets/catalogo/corazon-499-1.png", "assets/catalogo/corazon-499-2.png"], video: "assets/catalogo/corazon-499.mp4" }
 ];
 
@@ -337,7 +309,6 @@ const PIECES = [
           "name": p.nombre,
           "image": p.img,
           "url": "https://sweetluxury.co/colecciones.html?pieza=" + p.id,
-          "category": p.nivel,
           "offers": {
             "@type": "Offer",
             "price": p.precio,
@@ -474,7 +445,6 @@ function openCompareModal(){
     </div>
     <table class="compare-table">
       <tr><th></th>${pieces.map(p => `<td><img src="${mini(p.img)}" alt="${trPiece(p.nombre)}"><div class="compare-name">${trPiece(p.nombre)}</div></td>`).join('')}</tr>
-      <tr><th>${t('filter_level_label')}</th>${pieces.map(p => `<td>${tr(p.nivel)}</td>`).join('')}</tr>
       <tr><th>${t('modal_label_ct')}</th>${pieces.map(p => `<td>${p.ct} ct</td>`).join('')}</tr>
       <tr><th>${t('modal_label_origin')}</th>${pieces.map(p => `<td>${tr(p.origen)}</td>`).join('')}</tr>
       ${pieces.some(p => p.mina && p.mina !== 'no especificada') ? `<tr><th>${t('modal_label_mine')}</th>${pieces.map(p => `<td>${p.mina && p.mina !== 'no especificada' ? p.mina : '—'}</td>`).join('')}</tr>` : ''}
@@ -493,7 +463,6 @@ function closeCompareModal(){
 }
 
 function render(){
-  const nivel = document.getElementById('f-nivel').value;
   const precioMax = document.getElementById('f-precio').value;
   const ctMin = document.getElementById('f-ct').value;
   const origen = document.getElementById('f-origen').value;
@@ -501,7 +470,6 @@ function render(){
   const orden = document.getElementById('f-orden').value;
 
   let filtered = PIECES.filter(p => {
-    if(nivel && p.nivel !== nivel) return false;
     if(precioMax && p.precio > Number(precioMax)) return false;
     if(ctMin && p.ct < Number(ctMin)) return false;
     if(origen && p.origen !== origen) return false;
@@ -535,7 +503,6 @@ function render(){
   grid.innerHTML = filtered.map(p => `
     <div class="piece-card" data-id="${p.id}" data-reveal="up">
       <div class="piece-media" data-reveal="shine">
-        <span class="piece-level">${tr(p.nivel)}</span>
         <button type="button" class="piece-fav-btn${FAVORITES.includes(p.id) ? ' active' : ''}" data-fav="${p.id}" data-no-open aria-label="${t('fav_aria')}">${HEART_SVG}</button>
         <img src="${mini(p.img)}" alt="${trPiece(p.nombre)}" loading="lazy" decoding="async">${p.video ? `<span class="piece-video-badge" aria-hidden="true">&#9654;</span>` : ''}
       </div>
@@ -592,7 +559,6 @@ function openModal(p){
   buildGallery(p, media);
   const medRow = document.getElementById('modal-medidas-row');
   if(p.medidas){ document.getElementById('modal-medidas').textContent = p.medidas; medRow.style.display = ''; } else { medRow.style.display = 'none'; }
-  document.getElementById('modal-level').textContent = tr(p.nivel);
   document.getElementById('modal-name').textContent = trPiece(p.nombre);
   document.getElementById('modal-ct').textContent = p.ct + ' ct';
   document.getElementById('modal-origen').textContent = tr(p.origen);
@@ -730,11 +696,11 @@ function populateMinaFilter(){
 
 document.addEventListener('DOMContentLoaded', function(){
   populateMinaFilter();
-  ['f-nivel','f-precio','f-ct','f-origen','f-mina','f-orden'].forEach(id => {
+  ['f-precio','f-ct','f-origen','f-mina','f-orden'].forEach(id => {
     document.getElementById(id).addEventListener('change', render);
   });
   document.getElementById('f-reset').addEventListener('click', function(){
-    ['f-nivel','f-precio','f-ct','f-origen','f-mina','f-orden'].forEach(id => { document.getElementById(id).value = ""; });
+    ['f-precio','f-ct','f-origen','f-mina','f-orden'].forEach(id => { document.getElementById(id).value = ""; });
     favOnly = false;
     updateFavToggleLabel();
     render();
@@ -819,8 +785,8 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
-<script src="assets/i18n.js?v=20261218c"></script>
-<script src="assets/animations.js?v=20261218c"></script>
+<script src="assets/i18n.js?v=20261220a"></script>
+<script src="assets/animations.js?v=20261220a"></script>
 
 </body>
 </html>

@@ -56,7 +56,7 @@
     /* ---------- index.html ---------- */
     hero_eyebrow: { es:"Sweet Luxury · 3 años seleccionando esmeraldas", en:"Sweet Luxury · 3 years selecting emeralds", fr:"Sweet Luxury · 3 ans à sélectionner des émeraudes", pt:"Sweet Luxury · 3 anos selecionando esmeraldas" },
     hero_title: { es:"Esmeraldas colombianas, elegidas una a una", en:"Colombian emeralds, chosen one by one", fr:"Émeraudes colombiennes, choisies une à une", pt:"Esmeraldas colombianas, escolhidas uma a uma" },
-    hero_desc: { es:"Piedras de mina colombiana seleccionadas con criterio, desde niveles esenciales hasta piezas exclusivas. Origen verificado y asesoría cercana en cada compra.", en:"Stones from Colombian mines, carefully selected from entry-level to exclusive pieces. Verified origin and close guidance with every purchase.", fr:"Pierres de mines colombiennes sélectionnées avec exigence, des niveaux essentiels aux pièces exclusives. Origine vérifiée et accompagnement personnalisé à chaque achat.", pt:"Pedras de minas colombianas selecionadas com critério, de níveis essenciais a peças exclusivas. Origem verificada e assessoria próxima em cada compra." },
+    hero_desc: { es:"Piedras de mina colombiana seleccionadas con criterio, una a una. Origen verificado y asesoría cercana en cada compra.", en:"Stones from Colombian mines, carefully selected one by one. Verified origin and close guidance with every purchase.", fr:"Pierres de mines colombiennes sélectionnées avec exigence, une à une. Origine vérifiée et accompagnement personnalisé à chaque achat.", pt:"Pedras de minas colombianas selecionadas com critério, uma a uma. Origem verificada e assessoria próxima em cada compra." },
     hero_cta_collection: { es:"Ver colección", en:"View collection", fr:"Voir la collection", pt:"Ver coleção" },
 
     m_emeralds: { es:"Esmeraldas colombianas", en:"Colombian emeralds", fr:"Émeraudes colombiennes", pt:"Esmeraldas colombianas" },
@@ -73,8 +73,8 @@
     why_title: { es:"Tres años eligiendo esmeraldas con criterio", en:"Three years choosing emeralds with care", fr:"Trois ans à choisir des émeraudes avec exigence", pt:"Três anos escolhendo esmeraldas com critério" },
     why1_h: { es:"Selección personal de cada piedra", en:"Personal selection of every stone", fr:"Sélection personnelle de chaque pierre", pt:"Seleção pessoal de cada pedra" },
     why1_p: { es:"Cada esmeralda pasa por una revisión individual de color, cristal y proporción antes de ofrecerse.", en:"Every emerald goes through an individual review of color, crystal and proportion before it's offered.", fr:"Chaque émeraude fait l'objet d'un examen individuel de couleur, de cristal et de proportion avant d'être proposée.", pt:"Cada esmeralda passa por uma revisão individual de cor, cristal e proporção antes de ser oferecida." },
-    why2_h: { es:"Niveles claros", en:"Clear tiers", fr:"Niveaux clairs", pt:"Níveis claros" },
-    why2_p: { es:"Colecciones Esencial, Selecta y Exclusiva para distintos presupuestos y ocasiones, sin perder calidad.", en:"Essential, Select and Exclusive collections for different budgets and occasions, without losing quality.", fr:"Collections Essentiel, Sélect et Exclusive pour différents budgets et occasions, sans compromis sur la qualité.", pt:"Coleções Essencial, Seleta e Exclusiva para diferentes orçamentos e ocasiões, sem perder qualidade." },
+    why2_h: { es:"Cada piedra a la vista", en:"Every stone in plain sight", fr:"Chaque pierre en toute transparence", pt:"Cada pedra à vista" },
+    why2_p: { es:"Fotos y video reales de cada esmeralda, con quilates, medidas y precio, para elegir con toda la información.", en:"Real photos and video of every emerald, with carats, measurements and price, so you can choose fully informed.", fr:"Photos et vidéo réelles de chaque émeraude, avec carats, dimensions et prix, pour choisir en toute connaissance.", pt:"Fotos e vídeo reais de cada esmeralda, com quilates, medidas e preço, para escolher com toda a informação." },
     why3_h: { es:"Información honesta", en:"Honest information", fr:"Information honnête", pt:"Informação honesta" },
     why3_p: { es:"Se indica siempre el tratamiento de cada piedra: Sin tratamiento, ACEITE o PERMA.", en:"The treatment of every stone is always disclosed: No treatment, OIL or PERMA.", fr:"Le traitement de chaque pierre est toujours indiqué : Sans traitement, HUILE ou PERMA.", pt:"O tratamento de cada pedra é sempre indicado: Sem tratamento, ÓLEO ou PERMA." },
     why4_h: { es:"Acompañamiento cercano", en:"Close support", fr:"Accompagnement personnalisé", pt:"Acompanhamento próximo" },
@@ -114,8 +114,8 @@
     vm6: { es:"Envíos nacionales e internacionales", en:"Domestic and international shipping", fr:"Livraisons nationales et internationales", pt:"Envios nacionais e internacionais" },
 
     /* ---------- colecciones.html ---------- */
-    coll_h1: { es:"Esencial, Selecta y Exclusiva", en:"Essential, Select and Exclusive", fr:"Essentiel, Sélect et Exclusive", pt:"Essencial, Seleta e Exclusiva" },
-    coll_desc: { es:"Cada piedra indica quilates, medidas, origen y tratamiento. Filtra por nivel, precio o quilates para encontrar la esmeralda correcta.", en:"Every stone lists carats, measurements, origin and treatment. Filter by level, price or carats to find the right emerald.", fr:"Chaque pierre indique carats, dimensions, origine et traitement. Filtrez par niveau, prix ou carats pour trouver la bonne émeraude.", pt:"Cada pedra indica quilates, medidas, origem e tratamento. Filtre por nível, preço ou quilates para encontrar a esmeralda certa." },
+    coll_h1: { es:"Nuestras esmeraldas", en:"Our emeralds", fr:"Nos émeraudes", pt:"Nossas esmeraldas" },
+    coll_desc: { es:"Cada piedra indica quilates, medidas, origen y tratamiento. Filtra por precio o quilates para encontrar la esmeralda correcta.", en:"Every stone lists carats, measurements, origin and treatment. Filter by price or carats to find the right emerald.", fr:"Chaque pierre indique carats, dimensions, origine et traitement. Filtrez par prix ou carats pour trouver la bonne émeraude.", pt:"Cada pedra indica quilates, medidas, origem e tratamento. Filtre por preço ou quilates para encontrar a esmeralda certa." },
 
     lvl1_p: { es:"Piedras de entrada, ideales para primera compra o piezas sencillas.", en:"Entry-level stones, ideal for a first purchase or simple pieces.", fr:"Pierres d'entrée de gamme, idéales pour un premier achat ou des pièces simples.", pt:"Pedras de entrada, ideais para primeira compra ou peças simples." },
     lvl2_p: { es:"Mayor tamaño y calidad de cristal, para joyería de uso frecuente.", en:"Larger size and crystal quality, for everyday jewelry.", fr:"Plus grande taille et meilleure qualité de cristal, pour des bijoux du quotidien.", pt:"Maior tamanho e qualidade de cristal, para joalheria de uso frequente." },
@@ -322,16 +322,16 @@
 
   var PAGE_META = {
     index: {
-      es:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas elegidas una a una. Piedras desde niveles esenciales hasta exclusivas, con origen verificado y joyería a la medida." },
-      en:{ title:"Sweet Luxury | Colombian Emeralds", desc:"Colombian emeralds chosen one by one. Stones from entry-level to exclusive, with verified origin and custom-made jewelry." },
-      fr:{ title:"Sweet Luxury | Émeraudes colombiennes", desc:"Émeraudes colombiennes choisies une à une. Pierres du niveau essentiel au niveau exclusif, avec origine vérifiée et bijouterie sur mesure." },
-      pt:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas escolhidas uma a uma. Pedras de níveis essenciais a exclusivas, com origem verificada e joalheria sob medida." }
+      es:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas elegidas una a una, con fotos, video, quilates y medidas de cada piedra. Origen verificado y joyería a la medida." },
+      en:{ title:"Sweet Luxury | Colombian Emeralds", desc:"Colombian emeralds chosen one by one, with photos, video, carats and measurements for every stone. Verified origin and custom-made jewelry." },
+      fr:{ title:"Sweet Luxury | Émeraudes colombiennes", desc:"Émeraudes colombiennes choisies une à une, avec photos, vidéo, carats et dimensions de chaque pierre. Origine vérifiée et bijouterie sur mesure." },
+      pt:{ title:"Sweet Luxury | Esmeraldas colombianas", desc:"Esmeraldas colombianas escolhidas uma a uma, com fotos, vídeo, quilates e medidas de cada pedra. Origem verificada e joalheria sob medida." }
     },
     colecciones: {
-      es:{ title:"Colecciones | Sweet Luxury", desc:"Colecciones Esencial, Selecta y Exclusiva de esmeraldas colombianas. Filtra por nivel, precio, quilates y origen." },
-      en:{ title:"Collections | Sweet Luxury", desc:"Essential, Select and Exclusive collections of Colombian emeralds. Filter by level, price, carats and origin." },
-      fr:{ title:"Collections | Sweet Luxury", desc:"Collections Essentiel, Sélect et Exclusive d'émeraudes colombiennes. Filtrez par niveau, prix, carats et origine." },
-      pt:{ title:"Coleções | Sweet Luxury", desc:"Coleções Essencial, Seleta e Exclusiva de esmeraldas colombianas. Filtre por nível, preço, quilates e origem." }
+      es:{ title:"Colecciones | Sweet Luxury", desc:"Esmeraldas colombianas con fotos, video, quilates, medidas y precio de cada piedra. Filtra por precio, quilates y origen." },
+      en:{ title:"Collections | Sweet Luxury", desc:"Colombian emeralds with photos, video, carats, measurements and price for every stone. Filter by price, carats and origin." },
+      fr:{ title:"Collections | Sweet Luxury", desc:"Émeraudes colombiennes avec photos, vidéo, carats, dimensions et prix de chaque pierre. Filtrez par prix, carats et origine." },
+      pt:{ title:"Coleções | Sweet Luxury", desc:"Esmeraldas colombianas com fotos, vídeo, quilates, medidas e preço de cada pedra. Filtre por preço, quilates e origem." }
     },
     nosotros: {
       es:{ title:"Nosotros | Sweet Luxury", desc:"La historia de Sweet Luxury: 3 años seleccionando esmeraldas colombianas con transparencia y asesoría cercana." },
