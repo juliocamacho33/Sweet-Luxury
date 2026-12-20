@@ -234,7 +234,7 @@
     contact_sub: { es:"WhatsApp es nuestro canal principal de atención.", en:"WhatsApp is our main customer service channel.", fr:"WhatsApp est notre principal canal d'assistance.", pt:"O WhatsApp é nosso canal principal de atendimento." },
     card1_p: { es:"Canal principal para consultas, cotizaciones y pedidos.", en:"Main channel for questions, quotes and orders.", fr:"Canal principal pour les questions, devis et commandes.", pt:"Canal principal para dúvidas, orçamentos e pedidos." },
     card3_h: { es:"Horario de atención", en:"Business hours", fr:"Horaires d'ouverture", pt:"Horário de atendimento" },
-    card3_p: { es:"Lunes a viernes, 10:00 a.m. – 7:00 p.m.", en:"Monday to Friday, 10:00 a.m. – 7:00 p.m.", fr:"Du lundi au vendredi, 10h00 – 19h00", pt:"Segunda a sexta, 10:00 – 19:00" },
+    card3_p: { es:"Lunes a viernes, 10:00 a.m. – 8:00 p.m.", en:"Monday to Friday, 10:00 a.m. – 8:00 p.m.", fr:"Du lundi au vendredi, 10h00 – 20h00", pt:"Segunda a sexta, 10:00 – 20:00" },
     card4_h: { es:"Punto físico", en:"Physical location", fr:"Point de vente", pt:"Ponto físico" },
     card4_p2: { es:"Atención con cita previa por WhatsApp.", en:"By appointment only, via WhatsApp.", fr:"Sur rendez-vous, via WhatsApp.", pt:"Atendimento com hora marcada pelo WhatsApp." },
     card5_h: { es:"Pagos y envíos", en:"Payments and shipping", fr:"Paiements et livraison", pt:"Pagamentos e envios" },
@@ -340,10 +340,10 @@
       pt:{ title:"Sobre nós | Sweet Luxury", desc:"A história da Sweet Luxury: 3 anos selecionando esmeraldas colombianas com transparência e assessoria próxima." }
     },
     contacto: {
-      es:{ title:"Contacto | Sweet Luxury", desc:"Contacta a Sweet Luxury por WhatsApp o Instagram. Edificio Henry Faux P.H., Bogotá. Lunes a viernes, 10am - 7pm." },
-      en:{ title:"Contact | Sweet Luxury", desc:"Contact Sweet Luxury via WhatsApp or Instagram. Edificio Henry Faux P.H., Bogotá. Monday to Friday, 10am - 7pm." },
-      fr:{ title:"Contact | Sweet Luxury", desc:"Contactez Sweet Luxury par WhatsApp ou Instagram. Edificio Henry Faux P.H., Bogotá. Du lundi au vendredi, 10h - 19h." },
-      pt:{ title:"Contato | Sweet Luxury", desc:"Contate a Sweet Luxury pelo WhatsApp ou Instagram. Edificio Henry Faux P.H., Bogotá. Segunda a sexta, 10h - 19h." }
+      es:{ title:"Contacto | Sweet Luxury", desc:"Contacta a Sweet Luxury por WhatsApp o Instagram. Edificio Henry Faux P.H., Bogotá. Lunes a viernes, 10am - 8pm." },
+      en:{ title:"Contact | Sweet Luxury", desc:"Contact Sweet Luxury via WhatsApp or Instagram. Edificio Henry Faux P.H., Bogotá. Monday to Friday, 10am - 8pm." },
+      fr:{ title:"Contact | Sweet Luxury", desc:"Contactez Sweet Luxury par WhatsApp ou Instagram. Edificio Henry Faux P.H., Bogotá. Du lundi au vendredi, 10h - 20h." },
+      pt:{ title:"Contato | Sweet Luxury", desc:"Contate a Sweet Luxury pelo WhatsApp ou Instagram. Edificio Henry Faux P.H., Bogotá. Segunda a sexta, 10h - 20h." }
     }
   };
 
